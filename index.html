@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Booking Website (Simulated) — Swynex Task 04</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Synthetic Practice Environment &bull; Curriculum V2 / Task 04</p>
+        <h1>Service Booking Website</h1>
+      </div>
+      <div class="qa-controls" role="region" aria-label="QA Simulation Controls">
+        <label class="toggle-label" for="simulate-failure-toggle">
+          <input type="checkbox" id="simulate-failure-toggle" />
+          <span>Simulate Failed Request (QA)</span>
+        </label>
+        <button type="button" id="reload-services-btn" class="btn btn-secondary">Reload Services</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <section class="panel" aria-labelledby="services-heading">
+      <div class="panel-header">
+        <h2 id="services-heading">Available Services (Synthetic Data)</h2>
+        <div class="filter-group">
+          <label for="slot-filter">Filter by slot</label>
+          <select id="slot-filter" aria-label="Filter services by time slot">
+            <option value="all">All slots</option>
+            <option value="09:00">09:00</option>
+            <option value="11:00">11:00</option>
+            <option value="15:30">15:30</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner hidden" role="alert" aria-live="assertive"></div>
+      <div id="loading-state" class="loading-state hidden" role="status" aria-live="polite">
+        Loading services&hellip;
+      </div>
+
+      <div id="services-grid" class="services-grid" role="list" aria-label="Service list"></div>
+    </section>
+
+    <aside class="panel booking-panel" aria-labelledby="booking-heading">
+      <h2 id="booking-heading">Book a Service (Simulated)</h2>
+      <p class="muted">No real payments or personal data are collected. Use synthetic test values only.</p>
+
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="service-select">Selected Service <span aria-hidden="true">*</span></label>
+          <select id="service-select" name="service_id" required>
+            <option value="">-- Choose a service --</option>
+          </select>
+          <span class="error-msg" id="err-service" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="customer-name">Test Customer Name <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="customer-name"
+            name="customer_name"
+            placeholder="e.g., Synthetic User 01"
+            autocomplete="off"
+            required
+          />
+          <span class="error-msg" id="err-name" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="booking-date">Preferred Date <span aria-hidden="true">*</span></label>
+          <input type="date" id="booking-date" name="booking_date" required />
+          <span class="error-msg" id="err-date" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="booking-slot">Time Slot <span aria-hidden="true">*</span></label>
+          <select id="booking-slot" name="booking_slot" required>
+            <option value="">-- Select a slot --</option>
+            <option value="09:00">09:00</option>
+            <option value="11:00">11:00</option>
+            <option value="15:30">15:30</option>
+          </select>
+          <span class="error-msg" id="err-slot" role="alert"></span>
+        </div>
+
+        <div class="field checkbox-field">
+          <input type="checkbox" id="simulate-submit-fail" name="simulate_submit_fail" />
+          <label for="simulate-submit-fail">Simulate failed booking submission (QA test)</label>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-block">Confirm Simulated Booking</button>
+      </form>
+
+      <div id="form-feedback" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+      <section class="bookings-log" aria-labelledby="log-heading">
+        <h3 id="log-heading">Session Bookings (Local Only)</h3>
+        <ul id="bookings-list" class="bookings-list">
+          <li class="muted">No simulated bookings yet.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Swynex Technologies Curriculum V2 &bull; Task 04: Test and deploy &bull; Synthetic practice data only (no credentials, no production APIs).</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
