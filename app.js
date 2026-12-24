@@ -1,5 +1,5 @@
 (() => {
-  const DATA_URL = "data/mock-input.json";
+  const DATA_URLS = ["data/mock-input.json", "mock-input.json"];
   let allServices = [];
   let selectedServiceId = "";
   const sessionBookings = [];
@@ -45,15 +45,24 @@
     gridEl.innerHTML = "";
 
     try {
-      const url = simulateFailToggle.checked ? "data/non-existent-endpoint.json" : DATA_URL;
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} — Unable to load service catalog.`);
+      if (simulateFailToggle.checked) {
+        const res = await fetch("data/non-existent-endpoint.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
       }
-      const data = await response.json();
+
+      let data = null;
+      for (const url of DATA_URLS) {
+        const res = await fetch(url);
+        if (res.ok) {
+          data = await res.json();
+          break;
+        }
+      }
+
       if (!Array.isArray(data) || data.length === 0) {
-        throw new Error("Service catalog returned empty or invalid data.");
+        throw new Error("Service catalog empty or not found.");
       }
+
       allServices = data;
       populateServiceDropdown();
       renderServices();
@@ -101,9 +110,7 @@
       card.setAttribute("role", "listitem");
 
       card.innerHTML = `
-        <div>
-          <span class="badge">${svc.service_id}</span>
-        </div>
+        <div><span class="badge">${svc.service_id}</span></div>
         <h3>${svc.name}</h3>
         <div class="service-meta">
           <span><strong>Duration:</strong> ${svc.duration_min} min</span>
@@ -227,8 +234,7 @@
   reloadBtn.addEventListener("click", fetchServices);
   simulateFailToggle.addEventListener("change", fetchServices);
 
-  // Set default min date to today
   dateInput.min = new Date().toISOString().split("T")[0];
-
   fetchServices();
 })();
+    
